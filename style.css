@@ -1,0 +1,632 @@
+
+/* ===== CÀI ĐẶT CHUNG ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #080808;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ===== THANH ĐIỀU HƯỚNG ===== */
+.navbar {
+    min-height: 75px;
+    padding: 12px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-bottom: 1px solid #292015;
+    background: #0d0d0d;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.top-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.top-menu a {
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: #d8c3a5;
+    background: #17130e;
+    border: 1px solid #352717;
+    transition: 0.25s;
+}
+
+.top-menu a:hover,
+.top-menu a.active {
+    color: #080808;
+    background: #ffbd59;
+    border-color: #ffbd59;
+}
+
+.logo {
+    color: #ffbd59;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.student-info {
+    color: #999;
+    font-size: 14px;
+}
+
+.student-info span {
+    color: #ffbd59;
+    font-weight: bold;
+}
+
+/* ===== PHẦN GIỚI THIỆU ===== */
+.container {
+    text-align: center;
+    padding-top: 65px;
+}
+
+.subtitle {
+    color: #d99b43;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: 48px;
+    color: #ffcf83;
+    margin-bottom: 18px;
+    text-shadow: 0 0 25px rgba(255, 174, 66, 0.3);
+}
+
+.description {
+    color: #999;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 550px;
+    margin: auto;
+    padding: 0 15px;
+}
+
+/* ===== KHU VỰC ĐÈN ===== */
+.lantern-section {
+    height: 410px;
+    margin-top: 20px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1100px;
+}
+
+.lantern-glow {
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(255, 155, 45, 0.12);
+    filter: blur(90px);
+}
+
+.lantern-container {
+    width: 260px;
+    height: 146px;
+    position: relative;
+    z-index: 2;
+    perspective: 1000px;
+}
+
+.lantern {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateLantern 18s linear infinite;
+}
+
+/* ===== SÁU MẶT CỦA ĐÈN ===== */
+.lantern-face {
+    position: absolute;
+    width: 260px;
+    height: 146px;
+    border: 2px solid #e6a74d;
+    border-radius: 5px;
+    overflow: hidden;
+    background: #21180e;
+    box-shadow:
+        0 0 15px rgba(255, 174, 66, 0.35),
+        inset 0 0 15px rgba(255, 174, 66, 0.15);
+    backface-visibility: hidden;
+    cursor: pointer;
+    transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.lantern-face.is-hovered {
+    border-color: #fff1c9;
+    box-shadow:
+        0 0 26px rgba(255, 207, 131, 0.75),
+        inset 0 0 18px rgba(255, 174, 66, 0.3);
+}
+
+.face-tag {
+    position: absolute;
+    right: 8px;
+    bottom: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #ffcf83;
+    background: rgba(8, 8, 8, 0.75);
+    border: 1px solid rgba(255, 189, 89, 0.4);
+}
+
+.lantern-face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.face-1 {
+    transform: rotateY(0deg) translateZ(225px);
+}
+
+.face-2 {
+    transform: rotateY(60deg) translateZ(225px);
+}
+
+.face-3 {
+    transform: rotateY(120deg) translateZ(225px);
+}
+
+.face-4 {
+    transform: rotateY(180deg) translateZ(225px);
+}
+
+.face-5 {
+    transform: rotateY(240deg) translateZ(225px);
+}
+
+.face-6 {
+    transform: rotateY(300deg) translateZ(225px);
+}
+
+/* ===== ĐẾ ĐÈN ===== */
+.lantern-base {
+    position: absolute;
+    bottom: 42px;
+    width: 230px;
+    height: 12px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #58300c,
+        #ffc36b,
+        #58300c
+    );
+    box-shadow: 0 0 25px rgba(255, 174, 66, 0.4);
+}
+
+/* ===== TRẠNG THÁI ===== */
+.status {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #ffbd59;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #37db82;
+    box-shadow: 0 0 10px #37db82;
+}
+
+.instruction {
+    color: #777;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.lantern-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.control-btn {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #49351d;
+    background: #17130e;
+    color: #d8c3a5;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.control-btn:hover,
+.control-btn.active {
+    background: #ffbd59;
+    border-color: #ffbd59;
+    color: #080808;
+}
+
+.intro {
+    scroll-margin-top: 90px;
+}
+
+/* ===== CHÂN TRANG ===== */
+footer {
+    margin-top: 55px;
+    padding: 25px;
+    text-align: center;
+    border-top: 1px solid #292015;
+    color: #666;
+    font-size: 11px;
+    line-height: 2;
+    letter-spacing: 2px;
+}
+
+/* ===== HIỆU ỨNG XOAY ===== */
+@keyframes rotateLantern {
+    from {
+        transform: rotateY(0deg);
+    }
+
+    to {
+        transform: rotateY(360deg);
+    }
+}
+
+/* ===== GIAO DIỆN ĐIỆN THOẠI ===== */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .student-info {
+        font-size: 11px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .lantern-section {
+        transform: scale(0.85);
+    }
+}
+
+/* MENU BÀI TẬP */
+.assignment-section {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 20px;
+    text-align: center;
+}
+
+.assignment-section h2 {
+    color: #ffbd59;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.assignment-section > p {
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.assignment-card {
+    display: block;
+    padding: 25px;
+    text-align: left;
+    text-decoration: none;
+    background: #17130e;
+    border: 1px solid #49351d;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.assignment-card:hover,
+.assignment-card.active {
+    transform: translateY(-6px);
+    border-color: #ffbd59;
+    box-shadow: 0 0 18px #ffbd5933;
+}
+
+.assignment-card span {
+    color: #ffbd59;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.assignment-card h3 {
+    color: white;
+    margin: 12px 0;
+}
+
+.assignment-card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.assignment-card code {
+    color: #ffcf83;
+    background: #261c10;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-badge {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.card-badge.done {
+    color: #37db82;
+    background: rgba(55, 219, 130, 0.12);
+    border: 1px solid rgba(55, 219, 130, 0.35);
+}
+
+.card-badge.partial {
+    color: #ffbd59;
+    background: rgba(255, 189, 89, 0.12);
+    border: 1px solid rgba(255, 189, 89, 0.35);
+}
+
+.card-badge.pending {
+    color: #ff8a65;
+    background: rgba(255, 138, 101, 0.12);
+    border: 1px solid rgba(255, 138, 101, 0.35);
+}
+
+.card-featured {
+    grid-column: 1 / -1;
+}
+
+.terminal-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #070605;
+    border: 1px solid #352717;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #7ee787;
+    text-align: left;
+    overflow-x: auto;
+    white-space: pre-wrap;
+}
+
+.preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+/* ===== TRANG NHÁNH BÀI TẬP 17-22 ===== */
+.logo {
+    text-decoration: none;
+}
+
+.subpage-container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+    text-align: center;
+}
+
+.subpage-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.nav-pill {
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: #d8c3a5;
+    background: #17130e;
+    border: 1px solid #49351d;
+    transition: 0.25s;
+}
+
+.nav-pill:hover,
+.nav-pill.active {
+    color: #080808;
+    background: #ffbd59;
+    border-color: #ffbd59;
+}
+
+.result-box {
+    margin-top: 32px;
+    padding: 24px;
+    background: #120f0b;
+    border: 1px solid #49351d;
+    border-radius: 14px;
+    box-shadow: 0 0 25px rgba(255, 174, 66, 0.08);
+}
+
+.result-box h2 {
+    color: #ffcf83;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.result-image-wrap {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #352717;
+    background: #0b0907;
+}
+
+.result-image-wrap img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.result-placeholder {
+    padding: 50px 20px;
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.result-placeholder code {
+    color: #ffbd59;
+    background: #1f1810;
+    padding: 2px 7px;
+    border-radius: 4px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.result-item h3 {
+    color: #ffbd59;
+    font-size: 14px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.meta-box {
+    margin-top: 24px;
+    padding: 18px 22px;
+    background: #17130e;
+    border: 1px solid #49351d;
+    border-radius: 12px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+.meta-box strong {
+    color: #ffcf83;
+}
+
+.meta-box a:not(.btn-back):not(.btn-secondary) {
+    color: #ffbd59;
+    word-break: break-all;
+}
+
+.meta-box ul {
+    margin: 8px 0 0 20px;
+}
+
+@media (max-width: 700px) {
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.subpage-actions {
+    margin-top: 28px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #080808;
+    background: #ffbd59;
+    transition: 0.25s;
+}
+
+.btn-back:hover {
+    background: #ffcf83;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    color: #ffbd59;
+    background: #17130e;
+    border: 1px solid #49351d;
+    transition: 0.25s;
+}
+
+.btn-secondary:hover {
+    border-color: #ffbd59;
+}
+
+@media (max-width: 768px) {
+    .assignment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .assignment-grid {
+        grid-template-columns: 1fr;
+    }
+}

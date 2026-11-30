@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập 24 - Đèn kéo quân &amp; Tổng hợp Bài 17 - 22</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Thanh điều hướng -->
+    <header class="navbar">
+        <a href="index.html" class="logo">🏮 ĐÈN KÉO QUÂN</a>
+
+        <nav class="top-menu" aria-label="Menu chính">
+            <a href="index.html" class="active">Trang chủ</a>
+            <a href="bai17.html">Bài 17</a>
+            <a href="bai18.html">Bài 18</a>
+            <a href="bai19.html">Bài 19</a>
+            <a href="bai20.html">Bài 20</a>
+            <a href="bai21.html">Bài 21</a>
+            <a href="bai22.html">Bài 22</a>
+            <a href="#lantern-section">Bài 24</a>
+        </nav>
+
+        <div class="student-info">
+            Trần Phạm Xuân Thành • MSSV: <span>231A010584</span>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="container">
+
+        <!-- MENU DANH SÁCH BÀI TẬP -->
+        <section class="assignment-section">
+            <h2>Danh sách bài tập</h2>
+            <p>Tổng hợp kết quả thực hành từ Bài 17 đến Bài 22 và Đèn kéo quân (Bài 24)</p>
+
+            <div class="assignment-grid">
+                <a href="bai17.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 17</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Domain Name &amp; Hosting</h3>
+                    <p>Đăng ký domain miễn phí <code>thanhcv2026.gt.tc</code> &amp; kiểm tra DNS</p>
+                </a>
+
+                <a href="bai18.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 18</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Upload Website</h3>
+                    <p>Đẩy trang CV cá nhân lên Hosting qua FileZilla FTP</p>
+                </a>
+
+                <a href="bai19.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 19</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Deploy lên GitHub Pages</h3>
+                    <p>Public website Portfolio 3 trang lên GitHub Pages</p>
+                </a>
+
+                <a href="bai20.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 20</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Trắc nghiệm HTML</h3>
+                    <p>Hoàn thành trắc nghiệm Chương 1 (9.60) và Chương 2 (10.00)</p>
+                </a>
+
+                <a href="bai21.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 21</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Public 4 nền tảng</h3>
+                    <p>GitHub Pages, Netlify, Vercel và Cloudflare Pages (4/4)</p>
+                </a>
+
+                <a href="bai22.html" class="assignment-card">
+                    <div class="card-top">
+                        <span>BÀI 22</span>
+                        <em class="card-badge done">Đã hoàn thành</em>
+                    </div>
+                    <h3>Portfolio nâng cao (Ch.6)</h3>
+                    <p>Thực hành số 8: Grid 6 dự án, Dark mode, Animation</p>
+                </a>
+
+                <a href="#lantern-section" class="assignment-card active card-featured">
+                    <div class="card-top">
+                        <span>BÀI 24</span>
+                        <em class="card-badge done">JavaScript 3D</em>
+                    </div>
+                    <h3>Đèn kéo quân</h3>
+                    <p>Hiệu ứng xoay vòng tròn 6 mặt ảnh bằng JavaScript — Rê chuột vào từng hình để dừng, rê ra để quay tiếp</p>
+                </a>
+            </div>
+        </section>
+
+        <section class="intro" id="lantern-section">
+            <p class="subtitle">JAVASCRIPT INTERACTIVE EFFECT • BÀI TẬP 24</p>
+
+            <h1>Đèn Kéo Quân</h1>
+
+            <p class="description">
+                Hiển thị 6 hình ảnh trên 6 mặt của chiếc đèn kéo quân xoay vòng tròn 3D.
+                Đưa chuột vào một hình bất kỳ để đèn dừng lại, rê chuột ra để đèn quay tiếp.
+            </p>
+        </section>
+
+        <!-- Khu vực đèn kéo quân -->
+        <section class="lantern-section">
+
+            <div class="lantern-glow"></div>
+
+            <div class="lantern-container" id="lantern-container">
+                <div class="lantern" id="lantern">
+
+                    <div class="lantern-face face-1" data-face="1">
+                        <img src="images/anh1.jpg" alt="Hình ảnh 1">
+                        <span class="face-tag">Ảnh 1 / 6</span>
+                    </div>
+
+                    <div class="lantern-face face-2" data-face="2">
+                        <img src="images/anh2.jpg" alt="Hình ảnh 2">
+                        <span class="face-tag">Ảnh 2 / 6</span>
+                    </div>
+
+                    <div class="lantern-face face-3" data-face="3">
+                        <img src="images/anh3.jpg" alt="Hình ảnh 3">
+                        <span class="face-tag">Ảnh 3 / 6</span>
+                    </div>
+
+                    <div class="lantern-face face-4" data-face="4">
+                        <img src="images/anh4.jpg" alt="Hình ảnh 4">
+                        <span class="face-tag">Ảnh 4 / 6</span>
+                    </div>
+
+                    <div class="lantern-face face-5" data-face="5">
+                        <img src="images/anh5.jpg" alt="Hình ảnh 5">
+                        <span class="face-tag">Ảnh 5 / 6</span>
+                    </div>
+
+                    <div class="lantern-face face-6" data-face="6">
+                        <img src="images/anh6.jpg" alt="Hình ảnh 6">
+                        <span class="face-tag">Ảnh 6 / 6</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="lantern-base"></div>
+
+        </section>
+
+        <!-- Trạng thái hoạt động -->
+        <div class="status">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Đèn đang quay</span>
+        </div>
+
+        <div class="lantern-controls">
+            <button type="button" class="control-btn" id="toggle-spin-btn">⏸ Tạm dừng</button>
+            <button type="button" class="control-btn" data-speed="24s">Chậm</button>
+            <button type="button" class="control-btn active" data-speed="18s">Vừa</button>
+            <button type="button" class="control-btn" data-speed="10s">Nhanh</button>
+        </div>
+
+        <p class="instruction">
+            ✦ Đưa chuột vào một hình bất kỳ trên đèn để dừng lại — rê chuột ra để quay tiếp ✦
+        </p>
+
+    </main>
+
+    <!-- Chân trang -->
+    <footer>
+        <p>THIẾT KẾ WEBSITE BẰNG JAVASCRIPT</p>
+        <p>TRẦN PHẠM XUÂN THÀNH • 231A010584 | BÀI TẬP 24</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
